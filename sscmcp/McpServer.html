@@ -98,11 +98,21 @@ agent and the SSC MCP server.</p>
 
 <h3 id="ClaudeDesktop4DOrbitViewer">4D Orbit Viewer in Claude Desktop Example</h3>
 
+<p>
+The following is an example of the SSC 4D Orbit Viewer displaying the orbit of the
+International Space Station (ISS) within the Claude Desktop agent.
+</p>
+
 <img src="ClaudeDesktop4DOrbitViewer.png"
      alt="4D Orbit Viewer in Claude Desktop"
      style="max-width: 100%; height: auto" >
 
 <h3 id="FastAgentMcpVideo">fast-agent-mcp Video Example</h3>
+
+<p>
+The following video is an example of obtaining ISS coordinates and magnetic footpoint 
+information from SSC using the fast-agent-mcp agent.
+</p>
 
 <video width="100%" controls>
   <source src="SSC-MCP-Demo1.mp4"/>
@@ -110,6 +120,12 @@ agent and the SSC MCP server.</p>
 </video>
 
 <h3 id="FastAgentMcpStatic">fast-agent-mcp Static Example</h3>
+
+<p>
+The following is an example of obtaining ISS coordinates and distance
+to the bow shock, the magnetic field strength, and the corresponding magnetoshere space region
+from SSC using the fast-agent-mcp agent.
+</p>
 
 <pre>
 agent > display the GSE coordinates of the international space station from 2026-01-01T00:00:00Z to 2026-01-01T00:20:00Z.  Include the distance
@@ -221,6 +237,117 @@ Let me know if you would like additional details or a visualization!
 
 </pre>
 
+<h3 id="FastAgentConjunction">fast-agent-mcp Magnetic Field Line Conjuntion Example</h3>
+
+<p>
+The following is an example of obtaining magnetic field line traced conjunctions (in the same hemisphere as the satelite) of at least 2 of the 5 THEMIS spacecraft and any of the FSMI, WHIT, FSIM, or GAK THEMIS ground stations during the time from 2008-01-05T10:00:00Z to 2008-01-05T11:59:59Z
+from SSC using the fast-agent-mcp agent.
+</p>
+
+<pre>
+
+❯ display the magnetic field line traced conjunctions (in the same hemisphere as the satelite) of at least 2 of the 5 THEMIS spacecraft and any of the FSMI, WHIT, FSIM, or GAK THEMIS ground stations during the time from 2008-01-05T10:00:00Z to 2008-01-05T11:59:59Z.  Display the results as a table that includes the conjunction time range, satellite name and GEO latitude, longitude and ground station name.
+
+    ┌────────────────| Elicitation Request |─────────────────┐
+    │ agent (sscweb_gsa_gov)                                 │
+    │ Select a conjunction area.                             │
+    │                                                        │
+    │ conjunction_area * - Conjunction area.                 │
+    │ ┌────────────────────────────────────────────────────┐ │
+    │ │(*) Box                                            ^│ │
+    │ │( ) Circle                                         v│ │
+    │ └────────────────────────────────────────────────────┘ │
+    │                                                        │
+    │ <  Accept  >  < Decline  >  <  Cancel  >  <Cancel All> │
+    └────────────────────────────────────────────────────────┘
+
+    ┌───────────────────────────────────────────────────────────| Elicitation Request |────────────────────────────────────────────────────────────┐
+    │ agent (sscweb_gsa_gov)                                                                                                                       │
+    │ Enter the box conjunction area values for THEMIS spacecraft same-hemisphere magnetic field line traced conjunction area for ground station c │
+    │                                                                                                                                              │
+    │ coordinate_system * - Trace coordinate system.                                                                                               │
+    │ ┌────────────────────────────────────────────────────┐                                                                                       │
+    │ │(*) Geo                                            ^│                                                                                       │
+    │ │( ) Gm                                             v│                                                                                       │
+    │ └────────────────────────────────────────────────────┘                                                                                       │
+    │                                                                                                                                              │
+    │ delta_latitude * - Delta latitude (degrees).                                                                                                 │
+    │ ▎ 3.0                                                                                                                                        │
+    │                                                                                                                                              │
+    │ delta_longitude * - Delta longitude (degrees).                                                                                               │
+    │ ▎ 10.0                                                                                                                                       │
+    │                                                                                                                                              │
+    │ <  Accept  >  < Decline  >  <  Cancel  >  <Cancel All>                                                                                       │
+    └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+    ┌─────────────────────────────| Elicitation Request |──────────────────────────────┐
+    │ agent (sscweb_gsa_gov)                                                           │
+    │ Select the magnetic field models                                                 │
+    │                                                                                  │
+    │ internal_b_field_model * - Internal magnetic field model                         │
+    │ ┌──────────────────────────────────────────────────────────────────────────────┐ │
+    │ │(*) IGRF                                                                     ^│ │
+    │ │( ) SimpleDipole                                                             v│ │
+    │ └──────────────────────────────────────────────────────────────────────────────┘ │
+    │                                                                                  │
+    │ external_b_field_model * - External magnetic field model                         │
+    │ ┌──────────────────────────────────────────────────────────────────────────────┐ │
+    │ │(*) Tsyganenko96BFieldModel                                                  ^│ │
+    │ │( ) Tsyganenko89cBFieldModel                                                  │ │
+    │ │( ) Tsyganenko87BFieldModel                                                  v│ │
+    │ └──────────────────────────────────────────────────────────────────────────────┘ │
+    │                                                                                  │
+    │ trace_stop_altitude * - Stop altitude for downward tracing field lines (min 0.0) │
+    │ ▎ 100.0                                                                          │
+    │                                                                                  │
+    │ <  Accept  >  < Decline  >  <  Cancel  >  <Cancel All>                           │
+    └──────────────────────────────────────────────────────────────────────────────────┘
+
+    ┌──────────────────────────| Elicitation Request |──────────────────────────┐
+    │ agent (sscweb_gsa_gov)                                                    │
+    │ Enter the Tsyganenko96BFieldModel magnetic field model parameters.        │
+    │                                                                           │
+    │ solar_wind_pressure * - Solar wind pressure (nP) (min 0.0, max 30.0)      │
+    │ ▎ 2.1                                                                     │
+    │                                                                           │
+    │ dst_index * - Disturbance Storm Time (DST) (min -400.0, max 200.0)        │
+    │ ▎ -20                                                                     │
+    │                                                                           │
+    │ by_imf * - BY Interplanetary Magnetic Field (IMF) (min -100.0, max 100.0) │
+    │ ▎ 0.0                                                                     │
+    │                                                                           │
+    │ bz_imf * - BZ Interplanetary Magnetic Field (IMF) (min -100.0, max 100.0) │
+    │ ▎ 0.0                                                                     │
+    │                                                                           │
+    │ <  Accept  >  < Decline  >  <  Cancel  >  <Cancel All>                    │
+    │                                                                           │
+    │                                                                           │
+    │                                                                           │
+    └───────────────────────────────────────────────────────────────────────────┘
+
+Magnetic-field-line traced conjunctions found for at least 2 of the 5 THEMIS spacecraft with any of FSMI, WHIT, FSIM, or GAK from 2008-01-05T10:00:00Z to 2008-01-05T11:59:59Z.
+
+GEO longitude is shown in degrees east, as returned by SSC.
+
+                                                                                                                                 
+ Conjunction time range (UTC)        Satellite  GEO latitude (start → end)  GEO longitude (start → end)  Ground station          
+ ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+ 2008-01-05 10:00:00 → 10:18:00  THEMIS-A (P5)                 1.06 → 0.78              228.18 → 225.03  THM_Fort Simpson (FSIM) 
+ 2008-01-05 10:00:00 → 10:18:00  THEMIS-E (P4)               -1.38 → -1.49              242.14 → 238.51  THM_Fort Smith (FSMI)   
+ 2008-01-05 10:19:00 → 10:47:00  THEMIS-A (P5)                 0.76 → 0.35              224.85 → 219.89  THM_Fort Simpson (FSIM) 
+ 2008-01-05 10:19:00 → 10:47:00  THEMIS-D (P3)               -1.76 → -1.92              242.81 → 237.17  THM_Fort Smith (FSMI)   
+ 2008-01-05 10:19:00 → 10:47:00  THEMIS-E (P4)               -1.50 → -1.66              238.30 → 232.65  THM_Fort Smith (FSMI)   
+ 2008-01-05 10:48:00 → 11:01:00  THEMIS-A (P5)                 0.33 → 0.14              219.71 → 217.38  THM_Fort Simpson (FSIM) 
+ 2008-01-05 10:48:00 → 11:01:00  THEMIS-D (P3)               -1.92 → -1.99              236.97 → 234.36  THM_Fort Smith (FSMI)   
+ 2008-01-05 11:02:00 → 11:10:00  THEMIS-D (P3)               -2.00 → -2.04              234.16 → 232.56  THM_Fort Smith (FSMI)   
+ 2008-01-05 11:02:00 → 11:10:00  THEMIS-E (P4)               -1.75 → -1.80              229.62 → 228.00  THM_Fort Simpson (FSIM) 
+ 2008-01-05 11:29:00 → 11:46:00  THEMIS-D (P3)               -2.15 → -2.24              228.76 → 225.37  THM_Fort Simpson (FSIM) 
+ 2008-01-05 11:29:00 → 11:46:00  THEMIS-E (P4)               -1.91 → -2.01              224.17 → 220.74  THM_Fort Simpson (FSIM) 
+                                                                                                                                 
+
+No qualifying conjunctions with WHIT or GAK appeared in the returned results for this interval.
+
+</pre>
 
 <h2 id="Contact">Questions/Comments</h2>
 
